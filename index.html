@@ -95,8 +95,10 @@
   <span data-ux-indicator="2">1 bis. Influence</span>
   <span data-ux-indicator="3">2. Préférences</span>
   <span data-ux-indicator="4">3. Duels</span>
-  <span data-ux-indicator="5">4. Alliances</span>
-  <span data-ux-indicator="6">5. Résultats</span>
+  <span data-ux-indicator="5">4.1 Institutions</span>
+  <span data-ux-indicator="6">4.2 Ministrables</span>
+  <span data-ux-indicator="7">4.3 Parlement</span>
+  <span data-ux-indicator="8">5. Résultats</span>
 
 </nav>
 
@@ -311,48 +313,36 @@
 
 </div>
 
-  <div class="dashboard-bas etape-ux" data-ux-step="5">
-
-    <div class="colonne">
-
-  <h2>
-    4. Alliances gouvernementales
-  </h2>
-
+<section class="colonne etape-ux etape-alliances" data-ux-step="5">
+  <h2>4.1. Options institutionnelles</h2>
   <div class="message-etape">
-
-    <p>
-      Quels candidats pourraient gouverner ensemble ?
-    </p>
-
-    <p>
-      Cette étape sert à détecter les coalitions possibles,
-      les pivots gouvernementaux, les cohabitations plausibles
-      et les oppositions capables de coordonner une motion de censure.
-    </p>
-
-    <p>
-      Une alliance ne signifie pas forcément partager le même programme.
-      Le simulateur mesure aussi les compatibilités tactiques
-      et les coordinations possibles de proche en proche.
-    </p>
-
+    <p>Pour chacun des six présidents possibles, cochez les options institutionnelles qui vous semblent plausibles. Plusieurs options peuvent être retenues, ou aucune.</p>
   </div>
-
-  <div id="coalitions"></div>
-
+  <div id="options-institutionnelles-table"></div>
   <div class="validation-etape" id="validation-etape-5"></div>
+</section>
 
- 
-
-</div>
-
-
+<section class="colonne etape-ux etape-alliances" data-ux-step="6">
+  <h2>4.2. Ministrables</h2>
+  <div class="message-etape">
+    <p>Pour chaque président possible (en colonne), cochez les personnalités qui pourraient participer à son gouvernement, entrer dans une coalition stable ou fournir des ministres compatibles.</p>
   </div>
+  <div id="ministrables-table"></div>
+  <div class="validation-etape" id="validation-etape-6"></div>
+</section>
+
+<section class="colonne etape-ux etape-alliances" data-ux-step="7">
+  <h2>4.3. Alliances au Parlement</h2>
+  <div class="message-etape">
+    <p>Pour chaque président possible (en colonne), cochez les personnalités susceptibles de coordonner une opposition parlementaire à son gouvernement, par exemple pour soutenir une motion de censure.</p><p>Une coordination tactique n’implique pas de gouverner ensemble.</p>
+  </div>
+  <div id="oppositions-table"></div>
+  <div class="validation-etape" id="validation-etape-7"></div>
+</section>
 
 <!-- STRATEGIE -->
 
-<div class="colonne strategie strategie-full etape-ux" data-ux-step="6">
+<div class="colonne strategie strategie-full etape-ux" data-ux-step="8">
 
   <h2>
     5. Résultats
@@ -378,13 +368,13 @@
 
 </div>
 
- <div class="scenarios-politiques-full etape-ux" data-ux-step="6">
+ <div class="scenarios-politiques-full etape-ux" data-ux-step="8">
 
   <div id="scenarios-politiques"></div>
 
 </div>
 
-<div class="conclusion etape-ux" data-ux-step="6">
+<div class="conclusion etape-ux" data-ux-step="8">
 
  
   <div id="atelier-alliances">
@@ -398,7 +388,7 @@
   
 </div>
 
-<section class="notice-modele etape-ux" data-ux-step="6" aria-labelledby="notice-modele-titre">
+<section class="notice-modele etape-ux" data-ux-step="8" aria-labelledby="notice-modele-titre">
 
   <div class="notice-entete">
 
@@ -467,10 +457,7 @@
 
     <article>
       <h3>7. Capacité à gouverner</h3>
-      <p>
-        Vous indiquez si un président peut gouverner directement,
-        avec quels ministrables, et face à quels opposants.
-      </p>
+      <p>Les trois tableaux distinguent les options institutionnelles, les ministrables et les oppositions parlementaires possibles.</p>
     </article>
 
     <article>

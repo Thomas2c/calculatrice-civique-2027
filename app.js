@@ -24,6 +24,12 @@ function mettreAJour() {
 
   } else {
 
+    ["options-institutionnelles-table", "ministrables-table", "oppositions-table"].forEach(id => {
+      const container = document.getElementById(id);
+      container.replaceChildren();
+      delete container.dataset.signature;
+    });
+
     document.getElementById(
       "liste-refus"
     ).innerHTML =

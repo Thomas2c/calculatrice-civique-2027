@@ -63,28 +63,22 @@ const messagesValidationUX = {
       `
   },
   5: {
-    condition: () =>
-      presidentsEvalues.length > 0
-      || Object.values(
-        coalitions
-      ).some(Boolean)
-      || Object.values(
-        optionsInstitutionnelles
-      ).some(Boolean)
-      || Object.values(
-        porositesTactiques
-      ).some(Boolean),
-    attente:
-      "Évaluez au moins un président ou une alliance pour afficher les scénarios.",
-    succes:
-      `
-      <strong>Le modèle a assez d’éléments pour produire une lecture institutionnelle.</strong>
-      <p>
-        Il peut maintenant mesurer les coalitions stables,
-        les présidences isolées, les oppositions compatibles
-        et les pivots gouvernementaux possibles.
-      </p>
-      `
+    condition: () => preselection.length === 6,
+    attente: "Sélectionnez six candidats.",
+    succes: "",
+    bouton: "Passer aux ministrables"
+  },
+  6: {
+    condition: () => preselection.length === 6,
+    attente: "Sélectionnez six candidats.",
+    succes: "",
+    bouton: "Passer aux alliances au Parlement"
+  },
+  7: {
+    condition: () => preselection.length === 6,
+    attente: "Sélectionnez six candidats.",
+    succes: "",
+    bouton: "Afficher les résultats"
   }
 };
 
@@ -107,6 +101,13 @@ function initialiserProgressionUX() {
         Number(
           bouton.dataset.uxNext
         );
+
+      if (prochaineEtape === 8) {
+        preselection.forEach(id => {
+          if (!presidentsEvalues.includes(id)) presidentsEvalues.push(id);
+        });
+        presidentActif = null;
+      }
 
       etapeUXMaxVisible =
         Math.max(
@@ -226,14 +227,14 @@ function afficherValidationsUX() {
 
       container.innerHTML =
         `
-        <div class="validation-succes">
+        <div class="${message.succes ? "validation-succes" : "validation-simple"}">
           ${message.succes}
           <button
             type="button"
             class="bouton-continuer"
             data-ux-next="${etape + 1}"
           >
-            Continuer l’exploration
+            ${message.bouton || 'Continuer l’exploration'}
           </button>
         </div>
         `;

@@ -2385,3 +2385,79 @@ button:hover {
   }
 
 }
+
+/* Partie 4 : trois tableaux comparatifs. */
+@media (min-width: 901px) {
+  .progression-ux { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+}
+.etape-alliances {
+  margin-bottom: 20px;
+  min-width: 0;
+  scroll-margin-top: 64px;
+}
+.matrice-defilement {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid #dce1e7;
+  border-radius: 8px;
+}
+.matrice-politique {
+  width: 100%;
+  min-width: 700px;
+  border-spacing: 0;
+  table-layout: fixed;
+  font-size: 13px;
+  color: #233344;
+}
+.matrice-institutions { min-width: 560px; }
+.matrice-politique th, .matrice-politique td {
+  border-right: 1px solid #dce1e7;
+  border-bottom: 1px solid #dce1e7;
+  padding: 0;
+  vertical-align: middle;
+  text-align: center;
+}
+.matrice-politique tr > :last-child { border-right: 0; }
+.matrice-politique tbody tr:last-child > * { border-bottom: 0; }
+.matrice-politique thead th {
+  background: #e8eff7;
+  padding: 10px 6px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.matrice-politique tr > th:first-child {
+  width: 23%;
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  text-align: left;
+  padding: 7px 10px;
+}
+.matrice-politique tbody th { background: #f3f5f7; font-weight: 500; }
+.matrice-politique tbody td { background: #fff; }
+.matrice-politique tbody tr:nth-child(even) td { background: #f9fafb; }
+.matrice-case {
+  min-height: 34px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+}
+.matrice-case input {
+  margin: 0;
+  width: 19px;
+  height: 19px;
+  accent-color: #1d679e;
+  cursor: pointer;
+}
+.matrice-politique tbody td.matrice-cochee { background: #dcecff; }
+#oppositions-table .matrice-politique tbody td.matrice-cochee { background: #ffe4c5; }
+#oppositions-table .matrice-case input { accent-color: #a45b16; }
+.matrice-politique tbody td.matrice-sans-objet { background: #e9ebed; color: #737d86; }
+.validation-simple .bouton-continuer { margin: 0; }
+@media (max-width: 900px) {
+  .matrice-politique { min-width: 630px; font-size: 12px; }
+  .matrice-institutions { min-width: 510px; }
+  .matrice-case { min-height: 40px; }
+}
