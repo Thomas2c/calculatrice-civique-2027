@@ -66,6 +66,23 @@ const boutonPrequalification =
 
 initialiserSauvegarde();
 
+const menuOutils = document.getElementById("menu-outils");
+
+if (menuOutils) {
+  document.addEventListener("click", event => {
+    if (menuOutils.open && !menuOutils.contains(event.target)) {
+      menuOutils.open = false;
+    }
+  });
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && menuOutils.open) {
+      menuOutils.open = false;
+      menuOutils.querySelector("summary").focus();
+    }
+  });
+}
+
 initialiserProgressionUX();
 
 let dejaClique = false;

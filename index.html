@@ -19,6 +19,33 @@
   Pour une meilleure lecture sur téléphone, tournez votre écran en mode paysage.
 </div>
 
+<div class="barre-outils">
+  <details class="sauvegarde" id="menu-outils">
+    <summary aria-label="Menu de la calculatrice">
+      <span class="icone-menu" aria-hidden="true"><span></span><span></span><span></span></span>
+      Menu
+    </summary>
+    <div class="panneau-sauvegarde">
+      <div class="actions-sauvegarde">
+        <button id="sauvegarder-configuration" type="button">
+          Sauvegarder mes choix
+        </button>
+        <label class="bouton-fichier">
+          Charger une configuration
+          <input id="charger-configuration" type="file" accept="application/json">
+        </label>
+        <button id="partager-previsions" type="button">
+          Partager mes prévisions
+        </button>
+        <button id="generer-bilan" type="button">
+          Générer un bilan
+        </button>
+      </div>
+      <div id="message-sauvegarde" role="status" aria-live="polite"></div>
+    </div>
+  </details>
+</div>
+
 <header class="intro-parcours">
 
   <p class="sur-titre">
@@ -61,48 +88,6 @@
   </p>
 
 </header>
-
-<details class="sauvegarde">
-
-  <summary>
-    Sauvegarder ou charger une configuration
-  </summary>
-
-  <p>
-    Vous pouvez enregistrer vos choix sur votre ordinateur,
-    même si le scénario n’est pas terminé,
-    puis reprendre plus tard à partir du même fichier.
-  </p>
-
-  <div class="actions-sauvegarde">
-
-    <button id="sauvegarder-configuration">
-      Sauvegarder mes choix sur mon ordinateur
-    </button>
-
-    <button id="partager-previsions">
-      🔗 Partager mes prévisions
-    </button>
-
-    <button id="generer-bilan">
-      📄 Générer un bilan
-    </button>
-
-    <label class="bouton-fichier" for="charger-configuration">
-      Charger une configuration
-    </label>
-
-    <input
-      id="charger-configuration"
-      type="file"
-      accept="application/json"
-    >
-
-  </div>
-
-  <div id="message-sauvegarde"></div>
-
-</details>
 
 <nav class="progression-ux" aria-label="Progression du simulateur">
 

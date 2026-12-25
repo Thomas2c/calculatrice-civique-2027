@@ -402,35 +402,74 @@ button:hover {
 
 }
 
+.barre-outils {
+  position: sticky;
+  top: 10px;
+  z-index: 100;
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 10px;
+  pointer-events: none;
+}
+
 .sauvegarde {
-
-  background: white;
-
-  padding: 20px;
-
-  border-radius: 12px;
-
-  margin-bottom: 20px;
-
-  box-shadow:
-    0 2px 8px rgba(0,0,0,0.1);
-
+  position: relative;
+  pointer-events: auto;
 }
 
 .sauvegarde summary {
-
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: max-content;
+  margin-left: auto;
+  padding: 10px 15px;
+  border: 1px solid #c8dcff;
+  border-radius: 8px;
+  background: white;
+  color: #174a85;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
   cursor: pointer;
-
+  font-size: 15px;
   font-weight: bold;
-
-  font-size: 16px;
-
+  list-style: none;
 }
 
-.sauvegarde p {
+.sauvegarde summary::-webkit-details-marker {
+  display: none;
+}
 
-  margin-top: 14px;
+.icone-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 18px;
+}
 
+.icone-menu span {
+  display: block;
+  height: 2px;
+  border-radius: 1px;
+  background: currentColor;
+}
+
+.sauvegarde[open] summary {
+  background: #dcecff;
+}
+
+.panneau-sauvegarde {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  box-sizing: border-box;
+  width: min(320px, calc(100vw - 40px));
+  max-height: calc(100vh - 90px);
+  overflow: auto;
+  padding: 12px;
+  border: 1px solid #c8dcff;
+  border-radius: 10px;
+  background: white;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.16);
 }
 
 .progression-ux {
@@ -481,56 +520,58 @@ button:hover {
 }
 
 .actions-sauvegarde {
-
-  display: flex;
-
-  gap: 12px;
-
-  flex-wrap: wrap;
-
-  align-items: center;
-
-  margin-top: 15px;
-
+  display: grid;
+  gap: 6px;
 }
 
 .actions-sauvegarde button,
-.bouton-fichier {
-
-  width: auto;
-
-  margin-bottom: 0;
-
-  padding: 10px 14px;
-
-  border-radius: 8px;
-
-  background: #eaeaea;
-
+.actions-sauvegarde .bouton-fichier {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 12px;
+  border: 0;
+  border-radius: 6px;
+  background: #f0f4f9;
+  color: #173f75;
   cursor: pointer;
-
+  text-align: left;
+  font: inherit;
+  font-weight: bold;
 }
 
-.bouton-fichier {
+.actions-sauvegarde button:hover,
+.actions-sauvegarde .bouton-fichier:hover {
+  background: #dcecff;
+}
 
-  display: inline-block;
-
+.actions-sauvegarde .bouton-fichier {
+  display: block;
+  position: relative;
 }
 
 #charger-configuration {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+}
 
-  display: none;
-
+.actions-sauvegarde .bouton-fichier:focus-within {
+  outline: 2px solid #2f80ed;
+  outline-offset: 2px;
 }
 
 #message-sauvegarde {
-
   margin-top: 12px;
-
-  font-weight: bold;
-
+  font-size: 14px;
   color: #326b32;
+  overflow-wrap: anywhere;
+}
 
+#message-sauvegarde:empty {
+  display: none;
 }
 
 .influences-full {
