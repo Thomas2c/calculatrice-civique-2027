@@ -154,6 +154,38 @@ function appliquerConfiguration(
   const mettreAJourApres =
     options.mettreAJourApres !== false;
 
+  // Les anciens fichiers et liens peuvent contenir des candidats retirés.
+  // Ne jamais réattribuer leur identifiant à une autre personnalité.
+  const idsValides = new Set(candidats.map(c => c.id));
+  const filtrerIds = valeurs => Array.isArray(valeurs)
+    ? [...new Set(valeurs.filter(id => idsValides.has(id)))]
+    : [];
+  const filtrerCles = (valeurs, paire = false) => Object.fromEntries(
+    Object.entries(valeurs || {}).filter(([cle]) => {
+      const [id, autreId] = cle.split("-").map(Number);
+      return idsValides.has(id) && (!paire || idsValides.has(autreId));
+    })
+  );
+  configuration = {
+    ...configuration,
+    preselection: filtrerIds(configuration.preselection),
+    refus: filtrerIds(configuration.refus),
+    acceptables: filtrerIds(configuration.acceptables),
+    presidentsEvalues: filtrerIds(configuration.presidentsEvalues),
+    pronostics: Object.fromEntries(Object.entries(filtrerCles(configuration.pronostics, true))
+      .filter(([, id]) => idsValides.has(id))),
+    coalitions: filtrerCles(configuration.coalitions, true),
+    alliancesDynamiques: filtrerCles(configuration.alliancesDynamiques, true),
+    optionsInstitutionnelles: filtrerCles(configuration.optionsInstitutionnelles),
+    porositesTactiques: filtrerCles(configuration.porositesTactiques, true),
+    potentielsSecondTour: filtrerCles(configuration.potentielsSecondTour),
+    influencesPolitiques: {
+      ...Object.fromEntries(candidats.map(c => [c.id, "moyenne"])),
+      ...filtrerCles(configuration.influencesPolitiques)
+    },
+    presidentActif: idsValides.has(configuration.presidentActif) ? configuration.presidentActif : null
+  };
+
   remplacerTableau(
     preselection,
     configuration.preselection

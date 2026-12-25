@@ -1,10 +1,12 @@
+// Préqualification du 25 décembre 2026 : enquêtes de premier tour à offre large
+// Elabe (12/12), Ifop-Fiducial (16/12) et Toluna-Harris (21/12).
 const preselection = [
-  17, // Mélenchon
-  23, // Glucksmann
-  15, // Attal
-  8,  // Philippe
-  5,  // Retailleau
-  18  // Bardella
+  26, // Marine Le Pen
+  17, // Jean-Luc Mélenchon
+  6,  // David Lisnard
+  23, // Raphaël Glucksmann
+  8,  // Édouard Philippe
+  15  // Gabriel Attal
 ];
 
 const refus = [];

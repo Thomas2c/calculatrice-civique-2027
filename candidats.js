@@ -6,8 +6,6 @@ const candidats = [
 
   { id: 3, nom: "Boris Vallaud" },
 
-  { id: 4, nom: "Bruno Le Maire" },
-
   { id: 5, nom: "Bruno Retailleau" },
 
   { id: 6, nom: "David Lisnard" },
@@ -36,7 +34,11 @@ const candidats = [
 
   { id: 18, nom: "Jordan Bardella" },
 
+  { id: 26, nom: "Marine Le Pen" },
+
   { id: 19, nom: "Marine Tondelier" },
+
+  { id: 27, nom: "Natacha Polony" },
 
   { id: 20, nom: "Nathalie Arthaud" },
 
@@ -47,6 +49,8 @@ const candidats = [
   { id: 23, nom: "Raphaël Glucksmann" },
 
   { id: 24, nom: "Sandrine Rousseau" },
+
+  { id: 28, nom: "Teddy Riner" },
 
   { id: 25, nom: "Xavier Bertrand" }
 
