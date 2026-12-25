@@ -12,16 +12,16 @@ const candidats = [
 
   { id: 10, nom: "Fabien Roussel" },
 
-  { id: 13, nom: "François Hollande" },
-
   { id: 15, nom: "Gabriel Attal" },
 
   { id: 17, nom: "Jean-Luc Mélenchon" },
 
-  { id: 18, nom: "Jordan Bardella" },
-
   { id: 26, nom: "Marine Le Pen" },
 
-  { id: 23, nom: "Raphaël Glucksmann" }
+  { id: 21, nom: "Nicolas Dupont-Aignan" },
+
+  { id: 23, nom: "Raphaël Glucksmann" },
+
+  { id: 28, nom: "Teddy Riner" }
 
 ];
