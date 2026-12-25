@@ -728,7 +728,7 @@ button:hover {
   display: grid;
 
   grid-template-columns:
-    repeat(5, 1fr);
+    repeat(4, minmax(0, 1fr));
 
   gap: 10px;
 
@@ -1325,7 +1325,7 @@ button:hover {
   #preselection-candidats {
 
     grid-template-columns:
-      repeat(3, minmax(0, 1fr));
+      repeat(4, minmax(0, 1fr));
 
   }
 
